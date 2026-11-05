@@ -50,6 +50,8 @@ flowchart TD
         CD["🚀 changelog-deploy"]
         LV["🎬 launch-video"]
         MU["📘 manual-usuario"]
+        MK["📄 markitdown"]
+        MK --> IR
         IR --> US
         US --> CD
     end
@@ -110,6 +112,7 @@ flowchart TD
 | **`eecheverria-write-user-story`** | Historias de usuario (HU) del proyecto DPB con el formato "COMO Usuario QUIERO … PARA …", listas para Jira, con ponderación Scrum Poker. |
 | **`changelog-deploy`** | El mensaje pegable de solicitud de despliegue: changelog funcional para quien no toca el código, bloque de commits por repo (SHA completo, capa, ambiente) y el script SQL consolidado e idempotente para el DBA. |
 | **`manual-usuario`** | Manual de usuario en PDF (carta, vertical) a partir de capturas reales de la app: círculos numerados sobre cada control y los pasos con el mismo número, portada e índice. Mapea pantallas con subagentes, captura por CDP con la sesión del usuario (solo mirar), compone cada página con HyperFrames y junta el PDF con Chrome headless. |
+| **`markitdown`** | Convierte en local un Word, PowerPoint, Excel o PDF a Markdown con [markitdown](https://github.com/microsoft/markitdown) de Microsoft, para leer requerimientos, DERCAS y presentaciones sin gastar contexto. La instala aislada con `uv` y la cuarentena de 7 días, escribe el `.md` junto al original sin pisar nada, reporta diapositivas, tablas e imágenes, y extrae las imágenes con el número de diapositiva donde aparecen. Nunca manda el documento a un servicio externo sin permiso. |
 | **`eecheverria-launch-video`** | Video de lanzamiento de 15–25 s a partir de un proyecto o una URL: storyboard, motion con la UI y el copy reales del proyecto, audio sintetizado, póster y copy para redes, renderizado con `ffmpeg`. Adaptada de [`brag-slim`](https://github.com/latent-spaces/brag) (MIT), con prerrequisitos en Windows y cuidado de datos confidenciales en proyectos de trabajo. |
 
 ---
